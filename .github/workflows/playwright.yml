@@ -69,9 +69,24 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      # ✅ CRITICAL ADDITION (wait for Vercel deploy)
-      - name: Wait for STAGE to be live
-        run: npx wait-on $BASE_URL
+      # 🔥 REAL FIX (robust wait for Vercel)
+      - name: Wait for STAGE to be fully ready
+        run: |
+          echo "Waiting for deployment..."
+          for i in {1..18}; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" $BASE_URL)
+            if [ "$STATUS" = "200" ]; then
+              echo "Site is up!"
+              break
+            fi
+            echo "Still waiting... ($i)"
+            sleep 10
+          done
+
+      # 🔥 EXTRA SAFETY (ensure page loads properly)
+      - name: Verify site content
+        run: |
+          curl -s $BASE_URL | grep "<html" || (echo "Site not ready" && exit 1)
 
       - name: Run Playwright tests
         run: |
