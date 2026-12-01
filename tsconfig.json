@@ -1,33 +1,37 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "resolveJsonModule": true,
-        "types": ["node"],
+    "types": ["node"],
     "esModuleInterop": true,
-    "target": "ES5",
-        "lib": ["ES2015", "DOM"],
-
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": false,
+    "target": "ES2015",
+    "lib": ["ES2015", "DOM"],
     "paths": {
+      "config/*": [
+        "./config/*"
+      ],
       "@pages/*": [
-        "src/pages/*"
+        "./src/pages/*"
       ],
       "@flows/*": [
-        "src/flows/*"
+        "./src/flows/*"
       ],
       "@utils/*": [
-        "src/utils/*"
+        "./src/utils/*"
       ],
       "@fixtures/*": [
-        "src/fixtures/*"
+        "./src/fixtures/*"
       ],
       "@components/*": [
-        "src/components/*"
+        "./src/components/*"
       ],
       "@services/*": [
-        "src/services/*"
+        "./src/services/*"
       ],
       "@test-data/*": [
-        "src/test-data/*"
+        "./src/test-data/*"
       ]
     }
   }
